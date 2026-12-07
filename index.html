@@ -182,37 +182,65 @@ tr.res:hover td{background:transparent}
 .th-top .sb{color:#C3CBD6;text-shadow:0 1px 8px rgba(0,0,0,.7);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:5px}
 .th-top .flag{width:72px;height:30px;border-radius:5px;flex:none}
 .th-grid svg{display:block;width:100%;height:auto}
-.th-race{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:0;background:#13161B}
-.th-track{position:relative;padding:10px 6px 6px}
-.th-track svg{display:block;width:100%;height:auto}
+.th-stage{position:relative;background:radial-gradient(120% 90% at 22% 18%,#15303A 0%,#0C1319 58%,#080B0F 100%);
+  min-height:690px;overflow:hidden}
+.th-stage .track{position:absolute;inset:0;display:grid;place-items:center}
+.th-stage .track svg{width:100%;height:100%;display:block}
+.glass{position:absolute;background:rgba(12,19,25,.58);backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.gl-ttl{position:absolute;left:26px;top:22px;z-index:3}
+.gl-ttl h3{margin:0;font-size:17px;font-weight:500;color:#EAF2F5;letter-spacing:.16em}
+.gl-ttl p{margin:4px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6E8591}
+.gl-tower{right:22px;top:22px;width:272px;padding:14px 0 8px;z-index:3}
+.gl-tower h4{margin:0 0 8px 16px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#6E8591;font-weight:600}
+.gl-det{left:22px;bottom:22px;width:376px;padding:18px 20px 16px;z-index:3}
+.gl-chart{right:22px;bottom:22px;width:360px;padding:16px 18px 10px;z-index:3}
+.gl-chart h4{margin:0;font-size:14px;font-weight:500;color:#EAF2F5}
+.gl-chart p{margin:2px 0 10px;font-size:10.5px;color:#6E8591}
+.gl-chart svg{display:block;width:100%;height:auto}
+
+.tw{display:grid;grid-template-columns:22px 3px 40px minmax(0,1fr) auto;align-items:center;gap:9px;
+  padding:6px 16px 6px 11px;cursor:pointer;border-left:2px solid transparent;transition:background .15s}
+.tw:hover{background:rgba(255,255,255,.05)}
+.tw.on{background:rgba(255,255,255,.08);border-left-color:currentColor}
+.tw .pos{font-size:11.5px;font-weight:600;color:#7F929C;text-align:center;font-variant-numeric:tabular-nums}
+.tw .bar{display:block;width:3px;min-width:0;height:20px;border-radius:2px;background:currentColor;margin:0}
+.tw .abv{font-size:12px;font-weight:700;color:#fff;letter-spacing:.06em}
+.tw .nm2{font-size:10px;color:#8097A3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw .vl{font-size:11.5px;font-weight:600;color:#C9D8DE;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw.gar .vl{color:#4FD1C5}
+
+.dt-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:2px}
+.dt-hd b{color:#fff;font-size:17px;font-weight:500;letter-spacing:.01em}
+.dt-hd em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;background:rgba(79,209,197,.14);color:#4FD1C5}
+.dt-sub{font-size:11px;color:#7F929C;margin-bottom:14px}
+.dt-body{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}
+.dt-gauge{position:relative;width:128px;height:128px}
+.dt-gauge svg{display:block}
+.dt-gauge .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dt-gauge .mid b{display:block;font-size:19px;font-weight:600;color:#fff;line-height:1.1}
+.dt-gauge .mid span{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#6E8591}
+.dt-rows{display:flex;flex-direction:column;gap:9px}
+.dt-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline}
+.dt-row i{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6E8591;
+  display:flex;align-items:center;gap:7px}
+.dt-row i::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c,#4FD1C5)}
+.dt-row b{font-size:13.5px;font-weight:600;color:#E8F0F3;font-variant-numeric:tabular-nums}
+.dt-row.off b{color:#7F929C}
+.dt-foot{margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dt-foot span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6E8591}
+.dt-foot b{font-size:17px;font-weight:600;color:#4FD1C5;font-variant-numeric:tabular-nums}
+.dt-foot b.pot{color:#E8F0F3}
+
+.pin{pointer-events:none;opacity:0;transition:opacity .2s}
+.th-stage.pausado .pin{opacity:1}
 .th-car{cursor:pointer}
-.th-car:hover .halo{opacity:.55}
-.th-car.sel .halo{opacity:.35}
-.th-track .pausa{position:absolute;right:14px;top:14px;font-size:9px;letter-spacing:.16em;
-  text-transform:uppercase;color:#6B7483;background:#171B22;border:1px solid #262B33;
-  border-radius:99px;padding:4px 10px;opacity:0;transition:opacity .2s;pointer-events:none}
-.th-track:hover .pausa{opacity:1}
-.tower{border-left:1px solid #22262E;padding:12px 0 10px;background:#0F1217;display:flex;flex-direction:column}
-.tower h4{margin:0 0 9px 14px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#6B7483;font-weight:600}
-.tw{display:grid;grid-template-columns:26px 3px 42px minmax(0,1fr) auto;align-items:center;gap:9px;
-  padding:7px 14px 7px 10px;cursor:pointer;border-left:3px solid transparent}
-.tw:hover{background:#171B22}
-.tw.on{background:#1B2029;border-left-color:currentColor}
-.tw .pos{font-size:12px;font-weight:600;color:#8B94A2;text-align:center;font-variant-numeric:tabular-nums}
-.tw .bar{display:block;width:3px;min-width:0;height:22px;border-radius:2px;background:currentColor;margin:0}
-.tw .abv{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.06em}
-.tw .nm2{font-size:10.5px;color:#7E8795;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tw .vl{font-size:11.5px;font-weight:600;color:#C9D1DC;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tw.gar .vl{color:#2FBF71}
-.th-det{border-top:1px solid #22262E;padding:14px 16px;background:#0F1217;color:#C3CBD6;min-height:92px}
-.th-det .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
-.th-det .hd b{color:#fff;font-size:15px;font-weight:600}
-.th-det .hd span{font-size:11px;color:#7E8795}
-.th-det .hd em{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#17331F;color:#2FBF71}
-.th-det .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
-.th-det .gr div{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6B7483}
-.th-det .gr b{display:block;font-size:14px;color:#E6EAF0;letter-spacing:0;text-transform:none;margin-top:3px;font-weight:600}
-.th-det .hint{color:#6B7483;font-size:12px}
+.th-car:hover .halo{opacity:.5}
+.th-car.sel .halo{opacity:.32}
+.hintbar{position:absolute;left:26px;bottom:0;transform:translateY(130%);font-size:10.5px;color:#5E7380}
 .th-foot{padding:14px 28px 20px;color:#7C8595;font-size:11.5px;line-height:1.6;border-top:1px solid #23272F}
 .th-foot b{color:#AEB7C4;font-weight:500}
 .th-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:26px}
@@ -228,8 +256,17 @@ tr.res:hover td{background:transparent}
   .th-foot{padding:12px 16px 16px}
   .th-grid{overflow-x:auto}
   .th-grid svg{min-width:760px}
-  .th-race{grid-template-columns:1fr}
-  .tower{border-left:0;border-top:1px solid #22262E;max-height:300px;overflow-y:auto}
+  .th-stage{min-height:0;padding:16px 14px 18px}
+  .th-stage .track{position:relative;inset:auto;height:auto;display:block;margin:0 -8px 2px}
+  .th-stage .track svg{height:auto}
+  .dt-body{grid-template-columns:112px minmax(0,1fr);gap:12px}
+  .dt-gauge,.dt-gauge svg{width:112px;height:112px}
+  .dt-row{grid-template-columns:1fr;gap:1px}
+  .dt-row b{font-size:15px}
+  .glass{position:relative;inset:auto!important;width:auto!important;margin-top:14px}
+  .gl-ttl{position:relative;left:auto;top:auto;margin-bottom:6px}
+  .gl-tower{padding:12px 0 6px}
+  .gl-det,.gl-chart{padding:16px 16px 14px}
 }
 
 @media (max-width:900px){
@@ -344,11 +381,15 @@ tr.res:hover td{background:transparent}
           <div class="sb" id="th-sb"></div>
         </div>
       </div>
-      <div class="th-race">
-        <div class="th-track" id="th-track"></div>
-        <div class="tower"><h4 id="th-tw-ttl">Classificação</h4><div id="th-tower"></div></div>
+      <div class="th-stage" id="th-stage">
+        <div class="track" id="th-track"></div>
+        <div class="gl-ttl"><h3 id="th-circ">INTERLAGOS</h3><p id="th-circ2"></p>
+          <p style="margin-top:7px;letter-spacing:.06em;text-transform:none;font-size:10.5px;color:#5E7380">
+            Passe o mouse para pausar · toque em um carro para ver os números</p></div>
+        <div class="glass gl-tower"><h4>Classificação</h4><div id="th-tower"></div></div>
+        <div class="glass gl-det" id="th-det"></div>
+        <div class="glass gl-chart" id="th-chart"></div>
       </div>
-      <div class="th-det" id="th-det"></div>
       <div class="th-foot" id="th-foot"></div>
     </div>
     <div class="sec"><span id="th-sec">Situação da campanha</span><i></i></div>
@@ -635,10 +676,8 @@ const TEMA = {
   secao:"Situação da campanha",
   cores:["#E8352E","#1E9E68","#E0A21C","#3B7FE0","#8E5BD6",
          "#E86A2E","#2BB3C0","#D63C7A","#7FA23C","#A8713F"],
-  rodape:"<b>Como ler a corrida:</b> cada carro anda em Interlagos na velocidade do seu avanço na campanha — "+
-         "quem já conquistou um nível corre mais rápido. Clique em um carro, ou em uma linha da classificação, "+
-         "para ver faturamento, seguro e limpeza, baterias e o prêmio. Em verde, o valor já garantido; nos demais, "+
-         "o valor aproximado se as metas forem batidas."
+  rodape:"<b>Como ler:</b> cada carro corre Interlagos na velocidade do avanço do representante na campanha — "+
+         "quem já conquistou um nível anda mais rápido. O anel do card mostra os três níveis; em verde, prêmio já garantido."
 };
 
 const corta=(s,n)=>s.length>n?s.slice(0,n-1).trim()+"…":s;
@@ -802,21 +841,34 @@ function carroTopo(cor,n){
     <text x="-7.5" y="2.6" font-size="5.4" font-weight="700" fill="#fff" opacity=".92" text-anchor="middle">${n}</text>
   </g>`;
 }
+function serieMensal(nome){
+  const vi=DADOS.vendedores.findIndex(v=>v.n===nome);
+  const out=CFG.semestre.map(m=>({m,v:0}));
+  if(vi<0) return out;
+  for(const [a,mi,,,r] of DADOS.linhas){
+    if(a!==vi) continue;
+    const k=CFG.semestre.indexOf(DADOS.meses[mi]);
+    if(k>=0) out[k].v+=r;
+  }
+  return out;
+}
 let raceStop=null, selCar=null;
 function pararCorrida(){ if(raceStop){cancelAnimationFrame(raceStop);raceStop=null} }
 
 function renderCorrida(top){
   const W=760,H=520;
   const cores=TEMA.cores;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Circuito da campanha">
-    <defs><linearGradient id="grama" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#141A17"/><stop offset="1" stop-color="#10151A"/></linearGradient></defs>
-    <rect width="${W}" height="${H}" fill="url(#grama)"/>
-    <path d="${PISTA}" fill="none" stroke="#2B313A" stroke-width="30" stroke-linejoin="round"/>
-    <path d="${PISTA}" fill="none" stroke="#3A414C" stroke-width="26" stroke-linejoin="round"/>
-    <path id="pista" d="${PISTA}" fill="none" stroke="#22262E" stroke-width="22" stroke-linejoin="round"/>
-    <path d="${PISTA}" fill="none" stroke="#525A66" stroke-width="22" stroke-dasharray="1 14" stroke-linecap="round" opacity=".5"/>
-    <g fill="#4C5663" font-size="8" letter-spacing=".16em">
+  let s=`<svg viewBox="40 -40 ${W+140} ${H+80}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Circuito da campanha">
+    <defs>
+      <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path d="${PISTA}" fill="none" stroke="#2FA8C0" stroke-width="34" stroke-linejoin="round" opacity=".10" filter="url(#glow)"/>
+    <path d="${PISTA}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="30" stroke-linejoin="round"/>
+    <path id="pista" d="${PISTA}" fill="none" stroke="#1A242B" stroke-width="25" stroke-linejoin="round"/>
+    <path d="${PISTA}" fill="none" stroke="#5E7380" stroke-width="25" stroke-dasharray="1 15" stroke-linecap="round" opacity=".45"/>
+    <g fill="#53707E" font-size="8" letter-spacing=".18em">
       <text x="196" y="196">S DO SENNA</text>
       <text x="216" y="356">CURVA DO SOL</text>
       <text x="392" y="412">RETA OPOSTA</text>
@@ -826,10 +878,8 @@ function renderCorrida(top){
     </g>
     <g id="larg"></g>
     <g id="carros"></g>
-    <text x="24" y="34" font-size="13" font-weight="700" fill="#E6EAF0" letter-spacing=".12em">INTERLAGOS</text>
-    <text x="24" y="50" font-size="9" fill="#6B7483" letter-spacing=".2em">GP SOLTURI · HIGH TICKET</text>
-    <text x="24" y="${H-20}" font-size="9" fill="#5C6673">Passe o mouse para pausar · clique em um carro para ver os números</text>
-  </svg><div class="pausa">Corrida pausada</div>`;
+    <g id="pins"></g>
+  </svg>`;
   const el=document.getElementById("th-track");
   el.innerHTML=s;
   const svg=el.querySelector("svg"), path=svg.querySelector("#pista");
@@ -857,12 +907,19 @@ function renderCorrida(top){
     g.appendChild(w);
     /* mais avanço na campanha = mais rápido */
     const vol = 31 - 19*Math.max(.05,Math.min(1,o.av));      /* segundos por volta */
-    return {o,el:w,p:((1-i*0.055)+1)%1,v:1/vol,cor};
+    const pin=document.createElementNS("http://www.w3.org/2000/svg","g");
+    pin.setAttribute("class","pin");
+    const nm=abrev(nomeDe(o.nome)), lw=nm.length*7.2+16;
+    pin.innerHTML=`<rect x="${-lw/2}" y="-32" width="${lw}" height="15" rx="7.5" fill="rgba(10,16,20,.86)" stroke="${cor}" stroke-opacity=".55"/>
+      <text x="0" y="-21.5" font-size="8.5" font-weight="700" fill="#EAF2F5" text-anchor="middle" letter-spacing=".06em">${nm}</text>`;
+    svg.querySelector("#pins").appendChild(pin);
+    return {o,el:w,pin,p:((1-i*0.055)+1)%1,v:1/vol,cor};
   });
 
   let pausado=false;
-  el.addEventListener("mouseenter",()=>pausado=true);
-  el.addEventListener("mouseleave",()=>pausado=false);
+  const palco=document.getElementById("th-stage");
+  palco.addEventListener("mouseenter",()=>{pausado=true;palco.classList.add("pausado")});
+  palco.addEventListener("mouseleave",()=>{pausado=false;palco.classList.remove("pausado")});
   window.__CARROS=carros;
   const reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function pos(c){
@@ -870,6 +927,7 @@ function renderCorrida(top){
     const pt2=path.getPointAtLength((((c.p%1)+1)%1*L+9)%L);
     const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
     c.el.setAttribute("transform",`translate(${pt.x.toFixed(2)},${pt.y.toFixed(2)}) rotate(${ang.toFixed(1)})`);
+    c.pin.setAttribute("transform",`translate(${pt.x.toFixed(2)},${pt.y.toFixed(2)})`);
   }
   carros.forEach(pos);
   pararCorrida();
@@ -884,22 +942,64 @@ function renderCorrida(top){
   return carros;
 }
 
+function arcoNiveis(o){
+  const R=[56,45,34], cor=["#4FD1C5","#E0A21C","#5C9BF0"];
+  let s=`<svg viewBox="0 0 128 128" width="128" height="128">`;
+  CFG.niveis.forEach((nv,k)=>{
+    const r=R[k], C=2*Math.PI*r*0.75;      /* arco de 270° */
+    const pf=Math.min(1,o.fat/nv.fat), ps=Math.min(1,o.seg/nv.seg), pb=Math.min(1,o.bat/nv.bat);
+    const p=(pf+ps+pb)/3;
+    s+=`<circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="7"
+         stroke-dasharray="${C.toFixed(1)} 999" stroke-linecap="round" transform="rotate(135 64 64)"/>
+        <circle cx="64" cy="64" r="${r}" fill="none" stroke="${cor[k]}" stroke-width="7"
+         stroke-dasharray="${(C*p).toFixed(1)} 999" stroke-linecap="round" transform="rotate(135 64 64)"
+         opacity="${o.nivel>=nv.n?1:.55}"/>`;
+  });
+  return s+`</svg>`;
+}
 function selecionar(nome){
   selCar=nome;
   document.querySelectorAll("#th-tower .tw").forEach(e=>e.classList.toggle("on",e.dataset.n===nome));
   (window.__CARROS||[]).forEach(c=>c.el.querySelector(".th-car").classList.toggle("sel",c.o.nome===nome));
   const o=(window.__TOP||[]).find(x=>x.nome===nome);
-  const d=document.getElementById("th-det");
-  if(!o){d.innerHTML='<div class="hint">Clique em um carro ou em uma linha da classificação.</div>';return}
-  const niv=o.nivel?`<em>Nível ${o.nivel} conquistado</em>`:"";
-  d.innerHTML=`<div class="hd"><b>${esc(nomeDe(o.nome))}</b><span>${esc(o.time)}</span>${niv}</div>
-    <div class="gr">
-      <div>Faturamento<b>${BRL(o.fat)}</b></div>
-      <div>Seguro e limpeza<b>${BRL(o.seg)}</b></div>
-      <div>Baterias<b>${o.bat} un.</b></div>
-      <div>${o.pr.real?'Prêmio garantido':'Se bater as metas'}<b style="color:${o.pr.real?'#2FBF71':'#E6EAF0'}">${BRL(o.pr.v||0)}</b></div>
-      <div>Avanço na campanha<b>${Math.round(o.av*100)}%</b></div>
-    </div>`;
+  const d=document.getElementById("th-det"), ch=document.getElementById("th-chart");
+  if(!o){d.innerHTML="";return}
+
+  const N=CFG.niveis, alvo=N.find(nv=>!(o.fat>=nv.fat&&o.seg>=nv.seg&&o.bat>=nv.bat))||N[2];
+  const linha=(rot,val,meta,cor,fmt)=>{
+    const ok=val>=meta;
+    return `<div class="dt-row ${ok?'':'off'}" style="--c:${ok?cor:'rgba(255,255,255,.18)'}">
+      <i>${rot}</i><b>${fmt(val)}</b></div>`;
+  };
+  d.innerHTML=`
+    <div class="dt-hd"><b>${esc(nomeDe(o.nome))}</b>${o.nivel?`<em>Nível ${o.nivel}</em>`:""}</div>
+    <div class="dt-sub">${esc(o.time)} · ${o.nivel>=3?"nível máximo":"rumo ao nível "+alvo.n}</div>
+    <div class="dt-body">
+      <div class="dt-gauge">${arcoNiveis(o)}
+        <div class="mid"><b>${Math.round(o.av*100)}%</b><span>avanço</span></div></div>
+      <div class="dt-rows">
+        ${linha("Faturamento",o.fat,alvo.fat,"#4FD1C5",BRL)}
+        ${linha("Seguro e limpeza",o.seg,alvo.seg,"#E0A21C",BRL)}
+        ${linha("Baterias",o.bat,alvo.bat,"#5C9BF0",v=>v+" un.")}
+      </div>
+    </div>
+    <div class="dt-foot"><span>${o.pr.real?"Prêmio garantido":"Se bater as metas"}</span>
+      <b class="${o.pr.real?'':'pot'}">${BRL(o.pr.v||0)}</b></div>`;
+
+  /* gráfico mês a mês */
+  const sm=serieMensal(o.nome), mx=Math.max(...sm.map(x=>x.v),1);
+  const W=320,H=96,bw=30,gap=(W-6*bw)/5;
+  let g=`<svg viewBox="0 0 ${W} ${H+20}">`;
+  sm.forEach((x,k)=>{
+    const h=Math.max(4,x.v/mx*H), px=k*(bw+gap), py=H-h;
+    const atual=x.m===DADOS.meses[DADOS.meses.length-1];
+    g+=`<rect x="${px}" y="${py}" width="${bw}" height="${h}" rx="4"
+         fill="${atual?'#4FD1C5':'rgba(255,255,255,.17)'}"/>
+        <text x="${px+bw/2}" y="${H+14}" font-size="8.5" fill="#6E8591" text-anchor="middle" letter-spacing=".1em">${MESC[k]}</text>`;
+  });
+  g+=`</svg>`;
+  ch.innerHTML=`<h4>${curto(sm.reduce((a,b)=>a+b.v,0))}</h4>
+    <p>Faturamento mês a mês no semestre</p>${g}`;
 }
 
 function renderTower(top){
@@ -909,7 +1009,7 @@ function renderTower(top){
          style="color:${cores[i%cores.length]}" onclick="selecionar('${esc(o.nome).replace(/'/g,"\\'")}')">
       <span class="pos">${i+1}</span><span class="bar"></span>
       <span class="abv">${abrev(nomeDe(o.nome))}</span>
-      <span class="nm2">${esc(corta(nomeDe(o.nome),20))}</span>
+      <span class="nm2">${esc(corta(nomeDe(o.nome),18))}</span>
       <span class="vl">${BRL(o.pr.v||0)}</span>
     </div>`).join("");
 }
@@ -927,6 +1027,7 @@ function renderT(){
   document.getElementById("th-sb").textContent=TEMA.sub;
   document.getElementById("th-foot").innerHTML=TEMA.rodape;
   document.getElementById("th-sec").textContent=TEMA.secao;
+  document.getElementById("th-circ2").textContent=TEMA.sub;
   document.getElementById("tab-t-sub").textContent=TEMA.menu;
   document.getElementById("th-bg").innerHTML=fundoTema();
 
